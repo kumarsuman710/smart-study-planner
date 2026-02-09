@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner - Your Personal Study Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <h1>📚 Smart Study Planner</h1>
+            </div>
+            <nav class="navbar-menu">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="tasks">Tasks</button>
+                <button class="nav-btn" data-section="timetable">Timetable</button>
+                <button class="nav-btn" data-section="progress">Progress</button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Dashboard</h2>
+                <p id="currentDate"></p>
+            </div>
+
+            <!-- Motivational Quote -->
+            <div class="quote-section">
+                <p id="quoteText">"Success is the sum of small efforts repeated day in and day out."</p>
+                <button class="quote-btn" id="newQuoteBtn">Get Inspired 💡</button>
+            </div>
+
+            <!-- Daily Overview -->
+            <div class="dashboard-grid">
+                <!-- Study Goals Card -->
+                <div class="card">
+                    <h3>Daily Study Goal</h3>
+                    <div class="input-group">
+                        <input type="number" id="goalHours" min="0" max="23" placeholder="Hours">
+                        <input type="number" id="goalMinutes" min="0" max="59" placeholder="Minutes">
+                        <button class="btn btn-primary" id="setGoalBtn">Set Goal</button>
+                    </div>
+                    <div class="goal-display">
+                        <p>Today's Goal: <span id="displayGoal">0h 0m</span></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="goalProgress"></div>
+                        </div>
+                        <p>Studied: <span id="studiedTime">0h 0m</span></p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Card -->
+                <div class="card">
+                    <h3>Quick Stats</h3>
+                    <div class="stats-items">
+                        <div class="stat-item">
+                            <p>Total Tasks</p>
+                            <h4 id="totalTasks">0</h4>
+                        </div>
+                        <div class="stat-item">
+                            <p>Completed</p>
+                            <h4 id="completedTasks">0</h4>
+                        </div>
+                        <div class="stat-item">
+                            <p>Pending</p>
+                            <h4 id="pendingTasks">0</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Subject Card -->
+                <div class="card">
+                    <h3>Manage Subjects</h3>
+                    <div class="input-group">
+                        <input type="text" id="subjectInput" placeholder="Enter subject name">
+                        <button class="btn btn-primary" id="addSubjectBtn">Add Subject</button>
+                    </div>
+                    <div id="subjectsList" class="subjects-list">
+                        <!-- Subjects will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Study Timer Card -->
+                <div class="card">
+                    <h3>Quick Study Timer</h3>
+                    <div class="timer-display">
+                        <p id="timerDisplay">00:00:00</p>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="timerMinutes" min="0" max="180" value="25" placeholder="Minutes">
+                        <button class="btn btn-primary" id="startTimerBtn">Start Timer</button>
+                        <button class="btn btn-secondary" id="stopTimerBtn" style="display:none;">Stop Timer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Tasks Preview -->
+            <div class="card full-width">
+                <h3>Upcoming Tasks</h3>
+                <div id="upcomingTasks" class="tasks-preview">
+                    <p class="empty-state">No tasks yet. Create your first task in the Tasks section!</p>
+                </div>
+            </div>
+
+            <!-- Study Reminder Popup -->
+            <div id="reminderPopup" class="reminder-popup hidden">
+                <div class="reminder-content">
+                    <h3>⏰ Study Reminder</h3>
+                    <p id="reminderText">Time to study! Don't forget your daily goals.</p>
+                    <button class="btn btn-primary" id="dismissBtn">Got it!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TASK MANAGER SECTION ===== -->
+        <section id="tasks" class="section">
+            <div class="section-header">
+                <h2>Task Manager</h2>
+                <p>Organize your study tasks and track progress</p>
+            </div>
+
+            <!-- Add Task Form -->
+            <div class="card">
+                <h3>Add New Task</h3>
+                <form id="taskForm" class="task-form">
+                    <div class="form-group">
+                        <input type="text" id="taskTitle" placeholder="Task title (e.g., Complete Chapter 5)" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="taskSubject" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="taskDescription" placeholder="Task description (optional)" rows="3"></textarea>
+                    </div>
+                    <div class="form-group-row">
+                        <input type="date" id="taskDeadline" required>
+                        <select id="taskPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </form>
+            </div>
+
+            <!-- Task Filter -->
+            <div class="card">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div id="tasksList" class="tasks-container">
+                <p class="empty-state">No tasks yet. Create your first task above!</p>
+            </div>
+        </section>
+
+        <!-- ===== TIMETABLE SECTION ===== -->
+        <section id="timetable" class="section">
+            <div class="section-header">
+                <h2>Weekly Timetable</h2>
+                <p>Plan your study schedule</p>
+            </div>
+
+            <!-- Add Schedule Form -->
+            <div class="card">
+                <h3>Add Study Schedule</h3>
+                <form id="scheduleForm" class="schedule-form">
+                    <div class="form-group">
+                        <select id="scheduleDay" required>
+                            <option value="">Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="scheduleSubject" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group-row">
+                        <input type="time" id="scheduleStartTime" required>
+                        <input type="time" id="scheduleEndTime" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add to Timetable</button>
+                </form>
+            </div>
+
+            <!-- Weekly Timetable Grid -->
+            <div class="timetable-grid">
+                <div class="timetable-day">
+                    <h3>Monday</h3>
+                    <div class="schedule-slots" data-day="Monday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Tuesday</h3>
+                    <div class="schedule-slots" data-day="Tuesday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Wednesday</h3>
+                    <div class="schedule-slots" data-day="Wednesday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Thursday</h3>
+                    <div class="schedule-slots" data-day="Thursday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Friday</h3>
+                    <div class="schedule-slots" data-day="Friday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Saturday</h3>
+                    <div class="schedule-slots" data-day="Saturday"></div>
+                </div>
+                <div class="timetable-day">
+                    <h3>Sunday</h3>
+                    <div class="schedule-slots" data-day="Sunday"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROGRESS REPORT SECTION ===== -->
+        <section id="progress" class="section">
+            <div class="section-header">
+                <h2>Progress Report</h2>
+                <p>Track your study progress and achievements</p>
+            </div>
+
+            <!-- Progress Cards -->
+            <div class="progress-grid">
+                <!-- Overall Progress -->
+                <div class="card">
+                    <h3>Overall Progress</h3>
+                    <div class="large-progress-bar">
+                        <div class="large-progress-fill" id="overallProgress"></div>
+                    </div>
+                    <p class="progress-text"><span id="overallPercentage">0</span>% Completed</p>
+                </div>
+
+                <!-- Subject Wise Progress -->
+                <div class="card">
+                    <h3>Subject-wise Tasks Progress</h3>
+                    <div id="subjectProgress" class="subject-progress-list">
+                        <p class="empty-state">No subjects added yet.</p>
+                    </div>
+                </div>
+
+                <!-- Study Streak -->
+                <div class="card">
+                    <h3>Study Streak</h3>
+                    <div class="streak-info">
+                        <h4 id="streakDays">0</h4>
+                        <p>Days in a Row</p>
+                        <p class="streak-date">Last studied: <span id="lastStudyDate">Never</span></p>
+                    </div>
+                </div>
+
+                <!-- Weekly Stats -->
+                <div class="card">
+                    <h3>Weekly Statistics</h3>
+                    <div class="weekly-stats">
+                        <div class="stat-item">
+                            <p>Tasks Completed</p>
+                            <h4 id="weekCompletedTasks">0</h4>
+                        </div>
+                        <div class="stat-item">
+                            <p>Total Study Hours</p>
+                            <h4 id="weekStudyHours">0h</h4>
+                        </div>
+                        <div class="stat-item">
+                            <p>Average Per Day</p>
+                            <h4 id="avgDaily">0h</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Task Report -->
+            <div class="card full-width">
+                <h3>Task Report</h3>
+                <div id="taskReport" class="report-table-container">
+                    <p class="empty-state">No data to display.</p>
+                </div>
+            </div>
+
+            <!-- Clear Data Button -->
+            <div class="card full-width">
+                <button class="btn btn-danger" id="clearDataBtn">Clear All Data</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Study Planner | Study Smarter, Achieve More</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
